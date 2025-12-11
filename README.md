@@ -26,25 +26,64 @@ GermCell-YOLOv8/
 
 ## 安装环境
 
-### 1. 创建虚拟环境
+### 方法一：自动安装（推荐）
+
+运行智能安装脚本，会自动检测系统并安装合适的 PyTorch 版本：
 
 **Windows:**
 ```bash
+# 1. 创建虚拟环境
 python -m venv venv
 venv\Scripts\activate
+
+# 2. 运行自动安装脚本
+python scripts/setup.py
 ```
 
 **Mac/Linux:**
 ```bash
+# 1. 创建虚拟环境
 python -m venv venv
 source venv/bin/activate
+
+# 2. 运行自动安装脚本
+python scripts/setup.py
 ```
 
-### 2. 安装依赖
+脚本会自动：
+- ✅ 检测是否有 NVIDIA GPU
+- ✅ 检测 CUDA 版本
+- ✅ 安装对应的 PyTorch 版本（GPU 或 CPU）
+- ✅ 安装所有其他依赖
+- ✅ 验证安装是否成功
 
+### 方法二：手动安装
+
+如果你想手动安装：
+
+**Windows:**
 ```bash
+# 1. 创建虚拟环境
+python -m venv venv
+venv\Scripts\activate
+
+# 2. 安装依赖
 pip install -r requirements.txt
 ```
+
+**Mac/Linux:**
+```bash
+# 1. 创建虚拟环境
+python -m venv venv
+source venv/bin/activate
+
+# 2. 安装依赖
+pip install -r requirements.txt
+```
+
+**注意**: 手动安装时，`requirements.txt` 不包含 PyTorch，需要根据你的系统手动安装：
+- **有 GPU**: `pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu118`
+- **无 GPU**: `pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu`
 
 ### 3. 验证安装
 
