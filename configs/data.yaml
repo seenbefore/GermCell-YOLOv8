@@ -1,0 +1,10 @@
+path: dataset
+
+train: images/train
+val: images/val
+
+names:
+  0: Primary spermatocyte
+  1: Secondary spermatocyte
+  2: Spermatogonium
+  3: Spermatozoa
